@@ -1,8 +1,8 @@
-﻿import sqlite3
+import os
+import sqlite3
 from flask import current_app, g
 
-DATABASE = 'tasks.db'
-
+DATABASE = os.environ.get('DATABASE', 'tasks.db')
 
 def get_db():
     """Crée ou récupère la connexion à la base de données."""
